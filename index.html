@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Монгол хэлээ AI-д заая</title>
+<meta name="description" content="Монгол гар бичмэлээ хуваалцаж, монгол хэлний гар бичмэл таних AI бүтээхэд тусална уу. 6 level, 129 тэмдэгт, ~10 минут.">
+<meta property="og:title" content="Монгол хэлээ AI-д заая">
+<meta property="og:description" content="129 тэмдэгт · 6 level · Гар бичмэлээ Монгол хэлний гар бичмэл таних санд нэмээрэй.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2b5c;--blue:#1f4fb8;--blue-d:#163a8a;--grid:#dfe6f7;--paper:#fbfaf5;--green:#58cc02;--green-d:#46a302;--yel:#ffc800;--red:#e0484a;--mut:#6b7796;--card:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.hand{font-family:Caveat,cursive}
+button{font:inherit;cursor:pointer;border:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;font-weight:800;font-size:17px;letter-spacing:.3px;transition:transform .08s}
+.btn:active{transform:translateY(3px)}
+.g{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.g:active{box-shadow:0 1px 0 var(--green-d)}
+.b{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.w{background:#fff;color:var(--blue);border:2px solid #d4dcf2;box-shadow:0 4px 0 #d4dcf2}
+.btn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #cfcfcf;cursor:default}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #8fb0ff;outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+.hide{display:none!important}
+.card{background:var(--card);border:2px solid #d4dcf2;border-radius:18px;padding:16px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NUUR ============ -->
+<style>
+.top{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-bottom:0}
+.top b{font-weight:900;font-size:17px}
+.top span{font-size:14px;opacity:.85}
+.hero{text-align:center;padding:26px 0 8px}
+.hero .ch{display:inline-flex;gap:10px;margin-bottom:6px}
+.hero .ch span{font-family:Caveat,cursive;font-size:64px;line-height:1;color:var(--blue);width:76px;height:84px;display:grid;place-items:center;background:#fff;border:2.5px solid var(--blue);border-radius:14px;transform:rotate(-4deg)}
+.hero .ch span:nth-child(2){transform:rotate(3deg);color:var(--red);border-color:var(--red)}
+.hero .ch span:nth-child(3){transform:rotate(-2deg)}
+.hero h1{font-weight:900;font-size:34px;line-height:1.08;margin:14px 0 8px}
+.hero p{color:var(--mut);margin:0 auto;max-width:360px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.pills span{background:#fff;border:2px solid #d4dcf2;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+.goal{margin:18px 0}
+.goal .row{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.goal .row small{color:var(--mut);font-weight:700}
+.track{height:16px;background:#e9edf8;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .6s}
+.lb h3{margin:0 0 8px;font-weight:900;font-size:17px}
+.lb ol{margin:0;padding:0;list-style:none}
+.lb li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1.5px dashed #e2e7f5}
+.lb li:first-child{border-top:0}
+.lb .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#eef2ff;color:var(--blue);flex:none}
+.lb li:nth-child(1) .n{background:var(--yel);color:#7a5600}
+.lb .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lb .sc{font-weight:900;color:var(--blue)}
+.lb .empty{color:var(--mut);font-size:14px}
+.stack{display:grid;gap:14px;margin:18px 0}
+</style>
+<header class="top"><div class="wrap"><b>✍️ Гар бичмэл сан</b><span id="topMine"></span></div></header>
+
+<main id="vHome" class="wrap">
+  <section class="hero">
+    <div class="ch" aria-hidden="true"><span>ө</span><span>ү</span><span>∫</span></div>
+    <h1>Монгол хэлээ<br>AI-д заая</h1>
+    <p>Монгол кирилл гар бичмэл таних AI-д таны бичлэг хэрэгтэй. Нээлттэй dataset-д монгол гар бичмэл бараг байдаггүй.</p>
+    <div class="pills"><span>129 тэмдэгт</span><span>6 level</span><span>~10 мин</span></div>
+  </section>
+  <div class="stack">
+    <button class="btn g" id="startBtn" type="button">ЭХЛЭХ</button>
+    <button class="btn w" id="photoBtn" type="button">📓 Дэвтрийн зураг оруулах</button>
+  </div>
+  <section class="card goal">
+    <div class="row"><span>Нийт зорилго</span><small id="goalTxt">… / 10,000 тэмдэгт</small></div>
+    <div class="track"><i id="goalBar"></i></div>
+    <div class="row" style="margin:8px 0 0"><small id="peopleTxt"></small><small id="photoTxt"></small></div>
+  </section>
+  <section class="card lb">
+    <h3>🏆 Шилдэг бичигчид</h3>
+    <ol id="lb"><li class="empty">Ачаалж байна…</li></ol>
+  </section>
+</main>
+
+<!-- ============ BURTGEL ============ -->
+<style>
+.setup{padding:22px 0}
+.setup h2{font-weight:900;font-size:28px;margin:0 0 4px}
+.setup p{color:var(--mut);margin:0 0 16px}
+.f{display:grid;gap:6px;margin:0 0 16px}
+.f>span,.f>label{font-weight:800}
+.f small{color:var(--mut);font-size:13px}
+.f input[type=text]{min-height:52px;border:2px solid #d4dcf2;border-radius:14px;padding:0 14px;font:700 17px Nunito,sans-serif;color:var(--ink);background:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:54px;border-radius:14px;background:#fff;border:2px solid #d4dcf2;box-shadow:0 3px 0 #d4dcf2;font-weight:800;color:var(--ink)}
+.seg button[aria-pressed=true]{border-color:var(--blue);background:#eef2ff;color:var(--blue);box-shadow:0 3px 0 var(--blue)}
+.ok{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #d4dcf2;border-radius:14px;padding:14px;font-size:15px;margin:0 0 18px;cursor:pointer}
+.ok input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:21px;margin:8px 0 0}
+</style>
+<main id="vSetup" class="wrap setup hide">
+  <h2>Танилцъя 👋</h2>
+  <p>Ямар ч хувийн мэдээлэл асуухгүй.</p>
+  <div class="f"><label for="nick">Хоч (заавал биш)</label><input id="nick" type="text" maxlength="30" autocomplete="off" placeholder="жишээ нь: Шар муур"><small>Шилдэг бичигчдийн жагсаалтад харагдана. Жинхэнэ нэрээ бичих шаардлагагүй.</small></div>
+  <div class="f"><span>Юугаар бичих вэ?</span><div class="seg" id="dev"><button type="button" data-v="finger" aria-pressed="true">☝️ Хуруу</button><button type="button" data-v="stylus" aria-pressed="false">🖊 Үзэг</button><button type="button" data-v="mouse" aria-pressed="false">🖱 Хулгана</button></div></div>
+  <label class="ok"><input id="adult" type="checkbox"><span>Би <b>18 нас хүрсэн</b> бөгөөд гар бичмэлээ OCR загвар сургах болон нээлттэй dataset-д нэргүйгээр ашиглахыг зөвшөөрч байна.</span></label>
+  <button class="btn g" id="setupGo" type="button">ҮРГЭЛЖЛҮҮЛЭХ</button>
+  <p class="err" id="setupErr" aria-live="polite"></p>
+</main>
+
+<!-- ============ ZURAH ============ -->
+<style>
+.draw{padding:14px 0 0}
+.dtop{display:flex;align-items:center;gap:10px}
+.x{width:40px;height:40px;border-radius:12px;background:#fff;border:2px solid #d4dcf2;color:var(--mut);font-weight:900;font-size:18px;flex:none}
+.dtop .track{flex:1;height:18px}
+.dtop .track i{background:var(--green)}
+.cnt{font-weight:900;color:var(--blue);font-size:14px;min-width:52px;text-align:right}
+.lvl{text-align:center;margin:14px 0 6px;font-weight:900;font-size:13px;color:var(--mut);letter-spacing:.6px}
+.tgt{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:12px}
+.tgt .big{font-size:58px;line-height:1;font-weight:800;color:var(--blue);background:#fff;border:2.5px solid var(--blue);border-radius:16px;min-width:88px;height:88px;display:grid;place-items:center;padding:0 10px}
+.tgt .big.pop{animation:pop .35s ease-out}
+.tgt small{max-width:150px;color:var(--mut);font-weight:700;font-size:14px;line-height:1.35}
+.pad{position:relative;width:min(100%,360px);aspect-ratio:1/1;margin:0 auto;background:#fff;border:3px solid var(--blue);border-radius:6px;touch-action:none;overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,360px);margin:14px auto 12px}
+.tools .btn{min-height:46px;font-size:15px}
+.dnext{width:min(100%,360px);margin:0 auto}
+.skip{display:block;margin:12px auto 0;background:none;color:var(--mut);font-weight:800;min-height:44px;padding:0 12px}
+.saved{position:absolute;right:10px;top:10px;background:var(--green);color:#fff;font-weight:900;border-radius:99px;padding:2px 10px;font-size:13px;opacity:0;transition:opacity .2s}
+.saved.on{opacity:1}
+</style>
+<main id="vDraw" class="wrap draw hide">
+  <div class="dtop"><button class="x" id="drawExit" type="button" aria-label="Гарах">✕</button><div class="track"><i id="lvBar"></i></div><span class="cnt" id="cnt"></span></div>
+  <div class="lvl" id="lvName"></div>
+  <div class="tgt"><span class="big" id="tg"></span><small id="hint">Нүдэн дотор ердийнхөөрөө бич</small></div>
+  <div class="pad" id="pad"><canvas id="cv" aria-label="Бичих талбар"></canvas><span class="saved" id="savedTag">✓</span></div>
+  <div class="tools"><button class="btn w" id="undo" type="button">↶ Буцаах</button><button class="btn w" id="clr" type="button">Арилгах</button></div>
+  <div class="dnext"><button class="btn g" id="next" type="button">ДАРААХ</button></div>
+  <p class="err" id="drawErr" aria-live="polite" style="text-align:center"></p>
+  <button class="skip" id="skip" type="button">Энэ тэмдэгтийг алгасах</button>
+</main>
+
+<!-- ============ LEVEL DUUSSAN ============ -->
+<style>
+.lvdone{text-align:center;padding:40px 0 0}
+.lvdone .medal{font-size:72px;animation:pop .5s ease-out}
+.lvdone h2{font-weight:900;font-size:32px;margin:8px 0 6px}
+.lvdone p{color:var(--mut);margin:0 0 6px}
+.lvdone .badge{display:inline-block;background:var(--yel);color:#6a4a00;font-weight:900;border-radius:99px;padding:6px 16px;margin:12px 0 22px}
+.lvmap{display:flex;justify-content:center;gap:8px;margin:0 0 26px}
+.lvmap i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;background:#e9edf8;color:var(--mut)}
+.lvmap i.d{background:var(--green);color:#fff}
+.lvmap i.c{background:#fff;border:3px solid var(--green);color:var(--green)}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.conf b{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+</style>
+<main id="vLevel" class="wrap lvdone hide">
+  <div class="medal" id="lvMedal">⭐</div>
+  <h2 id="lvTitle">Level 1 дууслаа!</h2>
+  <p id="lvSub"></p>
+  <span class="badge" id="lvBadge"></span>
+  <div class="lvmap" id="lvMap"></div>
+  <div class="stack"><button class="btn g" id="lvNext" type="button">ДАРААГИЙН LEVEL</button><button class="btn w" id="lvStop" type="button">Одоохондоо болъё</button></div>
+</main>
+
+<!-- ============ DEVTER (LEVEL 7) ============ -->
+<style>
+.photo{padding:22px 0 0}
+.photo .tag{display:inline-block;background:var(--blue);color:#fff;font-weight:900;font-size:13px;border-radius:99px;padding:3px 12px}
+.photo h2{font-weight:900;font-size:28px;margin:10px 0 4px}
+.photo>p{color:var(--mut);margin:0 0 14px}
+.lines{background:#fff;background-image:repeating-linear-gradient(transparent 0 41px,#c9d3ee 41px 42px);border:2px solid #d4dcf2;border-radius:12px;padding:6px 16px 8px 30px;position:relative;font-family:Caveat,cursive;font-size:25px;line-height:42px;color:var(--blue-d)}
+.lines::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:#f0a3a4}
+.lines sup,.lines sub{font-size:.62em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;font-size:.78em;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+.tips{display:grid;gap:6px;margin:14px 0;padding:0;list-style:none;font-size:14px;font-weight:700;color:var(--mut)}
+.up{display:grid;gap:12px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+#prev{width:100%;border-radius:12px;border:2px solid #d4dcf2}
+.alt{background:none;color:var(--mut);font-weight:800;min-height:44px}
+</style>
+<main id="vPhoto" class="wrap photo hide">
+  <span class="tag">LEVEL 7 · ДЭВТЭР</span>
+  <h2>Сүүлчийн сорил 📓</h2>
+  <p>Доорх мөрүүдийг <b>дэвтэр дээрээ</b> ердийн балаар, өөрийнхөөрөө бичээд зургийг нь оруулаарай.</p>
+  <div class="lines" id="lines"></div>
+  <ul class="tips"><li>✓ Мөр бүрийг шинэ мөрөнд бич</li><li>✓ Бутархайг дэвтэр дээр ердийнхөөрөө бич</li><li>✓ Өдрийн гэрэлд, хуудсаа тэгш тавиад дээрээс нь зур</li></ul>
+  <div class="up">
+    <label class="btn b" for="file" id="fileLbl">📷 Зураг авах</label><input id="file" type="file" accept="image/*">
+    <img id="prev" class="hide" alt="Илгээх зураг">
+    <button class="btn g hide" id="send" type="button">ИЛГЭЭХ</button>
+    <p class="err" id="photoErr" aria-live="polite"></p>
+    <button class="alt" id="newLines" type="button">↻ Өөр мөрүүд</button>
+    <button class="alt" id="photoSkip" type="button">Алгасаад дуусгах</button>
+  </div>
+</main>
+
+<!-- ============ DUUSGAVAR ============ -->
+<style>
+.fin{text-align:center;padding:26px 0 0}
+.fin h2{font-weight:900;font-size:30px;margin:0 0 6px}
+.fin p{color:var(--mut);margin:0 0 16px}
+#card{width:100%;max-width:360px;border-radius:18px;border:2px solid #d4dcf2;display:block;margin:0 auto 16px;background:#fff}
+</style>
+<main id="vFin" class="wrap fin hide">
+  <h2>Баярлалаа! 🎉</h2>
+  <p>Таны карт бэлэн. Найзууддаа хуваалцаад тэднийг ч урь.</p>
+  <canvas id="card" width="1080" height="1350" aria-label="Хуваалцах карт"></canvas>
+  <div class="stack"><button class="btn g" id="share" type="button">📤 ХУВААЛЦАХ</button><button class="btn w" id="dl" type="button">Зургийг хадгалах</button><button class="btn w" id="home2" type="button">Нүүр хуудас</button></div>
+  <p class="err" id="finErr" aria-live="polite"></p>
+</main>
+
+<div class="conf" id="conf" aria-hidden="true"></div>
+
+<script>
+{
+// ===================== TOHIRGOO =====================
+const SB_URL = "https://mscnedcuduilzhvtfmwa.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1zY25lZGN1ZHVpbHpodnRmbXdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzI4MDEsImV4cCI6MjExNDIwODgwMX0.7ZGx2PZuVomxeKc760wPkPyPTrQGaMNrzSmEnFACIBc";
+const GOAL = 10000;
+const SITE = location.host + location.pathname.replace(/index\.html$/, "");
+
+// ===================== TEMDEGTUUD / LEVEL =====================
+const LOW = "абвгдеёжзийклмноөпрстуүфхцчшщъьыэюя".split("");
+const UP = LOW.map(c => c.toUpperCase());
+const DIG = "0123456789".split("");
+const SYM = ["+","−","×","÷","·","=","≠","<",">","≤","≥","(",")","[","]","√","∫","∑","π","α","β","Δ","∞","°","%","/",".",",",":","?","x","y"];
+const HARD = ["ө","ү","у","и","й","д","з","э","в","б","ш","щ","ц","Ө","Ү","∫","√"];
+const LEVELS = [
+  { name: "Жижиг үсэг · а–п", chars: LOW.slice(0, 18), badge: "Анхны алхам" },
+  { name: "Жижиг үсэг · р–я", chars: LOW.slice(18), badge: "Цагаан толгойч" },
+  { name: "Цифр", chars: DIG, badge: "Цифрийн мастер" },
+  { name: "Математик тэмдэгт", chars: SYM, badge: "Математикч" },
+  { name: "Том үсэг", chars: UP, badge: "Том бичигч" },
+  { name: "Бонус · андуурагддаг үсэг", chars: HARD, badge: "Монгол үсгийн баатар" }
+];
+const TOTAL = LEVELS.reduce((s, l) => s + l.chars.length, 0); // 129
+const HINTS = { "x": "Математикийн x шиг бич", "y": "Математикийн y шиг бич", "·": "Үржих цэг", "−": "Хасах тэмдэг", "°": "Градусын тэмдэг", "ё": "Ердийнхөөрөө, 2 цэгтэй", "й": "Дээрх тэмдэгтэй нь" };
+
+// ===================== DEVTRIIN MURUUD =====================
+const PANG = ["Өглөө Бат шинэ дэвтэр, ягаан үзэг авч хичээлдээ явлаа.","Фермер Юра щётка, хүрэн кофе, объектын зураг илгээв.","Цэцэг өвөөдөө ёотон чихэр, жимс бэлэглэжээ.","Пүрэв хойд хананд цонхны хөшиг өлгөсөн.","Хоньчин хөвгүүн морьтой давхиж, хойш харав."];
+const F = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const MATH = [
+  () => { const a = ri(2,6), b = ri(1,5); return [`x<sup>2</sup> − ${a+b}x + ${a*b} = 0`, `$x^{2} - ${a+b}x + ${a*b} = 0$`]; },
+  () => { const a = ri(1,7), b = ri(a+2,12); return [`${F(a,b)} + ${F(1,b)} = ${F(a+1,b)}`, `$\\frac{${a}}{${b}} + \\frac{1}{${b}} = \\frac{${a+1}}{${b}}$`]; },
+  () => ["∫<sub>0</sub><sup>1</sup> x<sup>2</sup> dx = " + F(1,3), "$\\int_{0}^{1} x^{2} dx = \\frac{1}{3}$"],
+  () => { const a = ri(2,9); return [`√${a*a} = ${a}`, `$\\sqrt{${a*a}} = ${a}$`]; },
+  () => ["D = b<sup>2</sup> − 4ac", "$D = b^{2} - 4ac$"],
+  () => ["S = " + F("a · h", 2), "$S = \\frac{a \\cdot h}{2}$"],
+  () => ["x<sub>1</sub> + x<sub>2</sub> = −" + F("b","a"), "$x_{1} + x_{2} = -\\frac{b}{a}$"],
+  () => { const a = ri(2,9), b = ri(1,9), c = ri(1,9); return [`${a}x + ${b} = ${a*c+b}`, `$${a}x + ${b} = ${a*c+b}$`]; },
+  () => ["sin<sup>2</sup>α + cos<sup>2</sup>α = 1", "$\\sin^{2}\\alpha + \\cos^{2}\\alpha = 1$"],
+  () => ["∑<sub>k=1</sub><sup>n</sup> k = " + F("n(n+1)", 2), "$\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$"]
+];
+const MIX = [
+  () => { const c = ri(2,9); return [`Иймд x = ${c} болно.`, `Иймд $x = ${c}$ болно.`]; },
+  () => { const v = ri(40,90), t = ri(2,5); return [`Машин ${v} км/цаг хурдтай ${t} цаг явав.`, `Машин ${v} км/цаг хурдтай ${t} цаг явав.`]; },
+  () => ["Хариу: S = 24 см<sup>2</sup>", "Хариу: $S = 24$ см$^{2}$"],
+  () => { const a = ri(10,60), b = ri(10,60); return [`${a} ба ${b} тоонуудын нийлбэрийг ол.`, `${a} ба ${b} тоонуудын нийлбэрийг ол.`]; },
+  () => ["Тэгвэл D > 0 тул хоёр шийдтэй.", "Тэгвэл $D > 0$ тул хоёр шийдтэй."]
+];
+function makeLines() {
+  const p = [...PANG].sort(() => Math.random() - .5).slice(0, 2).map(s => [s, s]);
+  const out = [p[0], ["0 1 2 3 4 5 6 7 8 9", "0 1 2 3 4 5 6 7 8 9"], pick(MATH)(), pick(MIX)(), p[1]];
+  if (Math.random() < .5) out.splice(3, 0, pick(MATH)());
+  return out; // [html, label]
+}
+
+// ===================== TULUV (localStorage) =====================
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+const st = Object.assign({ secret: null, reg: false, nick: "", device: "finger", lv: 0, pos: 0, mine: 0, done: [], photos: 0, keep: {} }, store.get("mnhw", {}));
+if (!st.secret) st.secret = uuid() + "-" + uuid().slice(0, 8);
+const save = () => store.set("mnhw", st);
+save();
+const VIEWS = ["vHome", "vSetup", "vDraw", "vLevel", "vPhoto", "vFin"];
+const show = v => { VIEWS.forEach(x => $(x).classList.toggle("hide", x !== v)); window.scrollTo(0, 0); };
+
+// ===================== SUPABASE (fetch) =====================
+async function rpc(fn, args) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+  if (!r.ok) { let m = r.status + ""; try { const j = await r.json(); m = j.message || m; } catch (e) {} throw new Error(m); }
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+async function upload(path, blob) {
+  const r = await fetch(`${SB_URL}/storage/v1/object/notebook/${path}`, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "image/jpeg", "x-upsert": "false" }, body: blob });
+  if (!r.ok) { let m = r.status + ""; try { const j = await r.json(); m = j.message || j.error || m; } catch (e) {} throw new Error(m); }
+}
+const errText = e => {
+  const m = (e && e.message) || "";
+  if (/daily limit/.test(m)) return "Өнөөдрийн хязгаарт хүрлээ. Маргааш үргэлжлүүлээрэй 🙏";
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Интернэт холболтоо шалгаад дахин оролдоорой.";
+  return "Алдаа гарлаа, дахин оролдоорой. (" + m + ")";
+};
+
+// ===================== NUUR: statistic + leaderboard =====================
+async function loadStats() {
+  try {
+    const s = await rpc("hw_stats", { p_secret: st.secret });
+    $("goalTxt").textContent = s.strokes.toLocaleString("en-US") + " / " + GOAL.toLocaleString("en-US") + " тэмдэгт";
+    $("goalBar").style.width = Math.min(100, s.strokes / GOAL * 100) + "%";
+    $("peopleTxt").textContent = s.people + " хүн оролцсон";
+    $("photoTxt").textContent = s.photos + " дэвтрийн зураг";
+    if (typeof s.mine === "number") { st.mine = Math.max(st.mine, s.mine); save(); }
+    const lb = $("lb"); lb.textContent = "";
+    if (!s.top.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Хамгийн түрүүнд бичигч нь та байгаарай!"; lb.appendChild(li); }
+    s.top.slice(0, 5).forEach((t, i) => {
+      const li = document.createElement("li");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = t.nick;
+      const sc = document.createElement("span"); sc.className = "sc"; sc.textContent = t.score;
+      li.append(n, nm, sc); lb.appendChild(li);
+    });
+  } catch (e) { $("lb").innerHTML = '<li class="empty">Холбогдож чадсангүй.</li>'; }
+  renderTop();
+}
+function renderTop() {
+  $("topMine").textContent = st.mine ? "Та: " + st.mine + " тэмдэгт" : "";
+  const fin = st.lv >= LEVELS.length;
+  $("startBtn").textContent = fin ? "ДАХИН БИЧИХ" : (st.lv || st.pos) ? "ҮРГЭЛЖЛҮҮЛЭХ · LEVEL " + (st.lv + 1) : "ЭХЛЭХ";
+}
+
+// ===================== BURTGEL =====================
+function setDev(v) { st.device = v; document.querySelectorAll("#dev button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); }
+document.querySelectorAll("#dev button").forEach(b => b.onclick = () => setDev(b.dataset.v));
+let afterSetup = "draw";
+function needSetup(next) {
+  if (st.reg) return false;
+  afterSetup = next; $("nick").value = st.nick; setDev(st.device); show("vSetup"); return true;
+}
+$("adult").onchange = () => { $("setupErr").textContent = ""; };
+$("setupGo").onclick = async () => {
+  if (!$("adult").checked) { $("setupErr").textContent = "Үргэлжлүүлэхийн тулд 18 нас хүрсэн болон зөвшөөрч буйгаа тэмдэглээрэй."; return; }
+  $("setupGo").disabled = true; $("setupErr").textContent = "";
+  st.nick = $("nick").value.trim().slice(0, 30);
+  try {
+    await rpc("hw_register", { p_secret: st.secret, p_nick: st.nick, p_device: st.device, p_adult: true });
+    st.reg = true; save();
+    afterSetup === "photo" ? openPhoto() : openDraw();
+  } catch (e) { $("setupErr").textContent = errText(e); }
+  $("setupGo").disabled = false;
+};
+$("startBtn").onclick = () => {
+  if (st.lv >= LEVELS.length) { st.lv = 0; st.pos = 0; save(); }
+  if (!needSetup("draw")) openDraw();
+};
+$("photoBtn").onclick = () => { if (!needSetup("photo")) openPhoto(); };
+
+// ===================== ZURAH TALBAR =====================
+const cv = $("cv"), ctx = cv.getContext("2d");
+let strokes = [], cur = null, t0 = 0;
+function fit() { const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); redraw(); }
+function redraw() {
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  // dewtriin nud + 3 tuslah shugam
+  ctx.strokeStyle = "#eef2fb"; ctx.lineWidth = 1;
+  for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(W * i / 8, 0); ctx.lineTo(W * i / 8, H); ctx.moveTo(0, H * i / 8); ctx.lineTo(W, H * i / 8); ctx.stroke(); }
+  ctx.lineWidth = Math.max(1.5, W / 260);
+  ctx.strokeStyle = "#c9d3ee"; ctx.setLineDash([W / 36, W / 50]); ctx.beginPath(); ctx.moveTo(0, H * .42); ctx.lineTo(W, H * .42); ctx.stroke();
+  ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, H * .18); ctx.lineTo(W, H * .18); ctx.stroke();
+  ctx.strokeStyle = "#f0a3a4"; ctx.beginPath(); ctx.moveTo(0, H * .72); ctx.lineTo(W, H * .72); ctx.stroke();
+  // bichleg
+  ctx.strokeStyle = "#1d3a8a"; ctx.lineCap = ctx.lineJoin = "round"; ctx.lineWidth = W / 48;
+  for (const s of strokes) { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0] * W, p[1] * H) : ctx.moveTo(p[0] * W, p[1] * H)); if (s.length === 1) ctx.lineTo(s[0][0] * W + .5, s[0][1] * H); ctx.stroke(); }
+}
+const pt = e => { const r = cv.getBoundingClientRect(); return [+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4), Date.now() - t0]; };
+cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} if (!strokes.length) t0 = Date.now(); cur = [pt(e)]; strokes.push(cur); $("drawErr").textContent = ""; redraw(); });
+cv.addEventListener("pointermove", e => { if (!cur) return; e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of evs) cur.push(pt(ev)); redraw(); });
+const endS = () => { cur = null; };
+cv.addEventListener("pointerup", endS); cv.addEventListener("pointercancel", endS); cv.addEventListener("pointerleave", endS);
+const ro = new ResizeObserver(() => { if (!$("vDraw").classList.contains("hide")) fit(); }); ro.observe($("pad"));
+
+function openDraw() {
+  if (st.lv >= LEVELS.length) { openPhoto(); return; }
+  show("vDraw"); requestAnimationFrame(() => { fit(); setTarget(); });
+}
+function setTarget() {
+  const L = LEVELS[st.lv], c = L.chars[st.pos];
+  $("lvName").textContent = "LEVEL " + (st.lv + 1) + " · " + L.name.toUpperCase();
+  $("cnt").textContent = (st.pos + 1) + "/" + L.chars.length;
+  $("lvBar").style.width = (st.pos / L.chars.length * 100) + "%";
+  const tg = $("tg"); tg.textContent = c; tg.classList.remove("pop"); void tg.offsetWidth; tg.classList.add("pop");
+  $("hint").textContent = HINTS[c] || (st.lv === 5 ? "Дахиад нэг удаа, арай өөрөөр" : "Нүдэн дотор ердийнхөөрөө бич");
+  strokes = []; redraw(); $("drawErr").textContent = "";
+}
+$("undo").onclick = () => { strokes.pop(); redraw(); };
+$("clr").onclick = () => { strokes = []; redraw(); };
+let busy = false;
+function advance() {
+  st.pos++;
+  if (st.pos >= LEVELS[st.lv].chars.length) { st.lv++; st.pos = 0; save(); levelDone(st.lv - 1); }
+  else { save(); setTarget(); }
+}
+$("next").onclick = async () => {
+  if (busy) return;
+  if (!strokes.length) { $("drawErr").textContent = "Эхлээд бичээрэй ✍️"; return; }
+  busy = true; $("next").disabled = true;
+  const L = LEVELS[st.lv], c = L.chars[st.pos];
+  try {
+    await rpc("hw_add_stroke", { p_secret: st.secret, p_ch: c, p_grp: L.name, p_level: st.lv + 1, p_strokes: strokes, p_aspect: 1, p_device: st.device });
+    st.mine++;
+    if (["ө","ү","ж","Ө","∫","√","щ","5","π"].includes(c)) st.keep[c] = strokes; // kartand zoriulj hadgalna
+    $("savedTag").classList.add("on"); setTimeout(() => $("savedTag").classList.remove("on"), 350);
+    advance();
+  } catch (e) { $("drawErr").textContent = errText(e); }
+  busy = false; $("next").disabled = false;
+};
+$("skip").onclick = () => advance();
+$("drawExit").onclick = () => { save(); show("vHome"); loadStats(); };
+
+// ===================== LEVEL DUUSSAN =====================
+const MEDALS = ["⭐", "🌟", "🔢", "📐", "🔠", "🏆"];
+function confetti() {
+  const box = $("conf"); box.textContent = "";
+  const cols = ["#58cc02", "#ffc800", "#1f4fb8", "#e0484a", "#1cb0f6"];
+  for (let i = 0; i < 40; i++) { const b = document.createElement("b"); b.style.left = Math.random() * 100 + "%"; b.style.background = cols[i % 5]; b.style.animationDelay = Math.random() * .6 + "s"; b.style.animationDuration = 1.8 + Math.random() * 1.4 + "s"; box.appendChild(b); }
+  setTimeout(() => box.textContent = "", 3600);
+}
+function levelDone(i) {
+  if (!st.done.includes(i)) st.done.push(i); save();
+  $("lvMedal").textContent = MEDALS[i];
+  $("lvTitle").textContent = "Level " + (i + 1) + " дууслаа!";
+  $("lvBadge").textContent = "🏅 " + LEVELS[i].badge;
+  $("lvSub").textContent = "Та нийт " + st.mine + " тэмдэгт бичлээ.";
+  const map = $("lvMap"); map.textContent = "";
+  for (let k = 0; k < 7; k++) { const e = document.createElement("i"); e.textContent = k === 6 ? "📓" : k + 1; if (k <= i) e.className = "d"; else if (k === i + 1) e.className = "c"; map.appendChild(e); }
+  const last = i === LEVELS.length - 1;
+  $("lvNext").textContent = last ? "LEVEL 7 · ДЭВТЭР" : "ДАРААГИЙН LEVEL";
+  $("lvStop").textContent = last ? "Алгасаад картаа авах" : "Одоохондоо болъё";
+  show("vLevel"); confetti();
+}
+$("lvNext").onclick = () => st.lv >= LEVELS.length ? openPhoto() : openDraw();
+$("lvStop").onclick = () => st.lv >= LEVELS.length ? openFin() : (show("vHome"), loadStats());
+
+// ===================== DEVTER =====================
+let lines = makeLines(), blob = null;
+function renderLines() { const box = $("lines"); box.textContent = ""; lines.forEach(l => { const d = document.createElement("div"); d.innerHTML = l[0]; box.appendChild(d); }); } // l[0] = manai ooriin HTML
+function openPhoto() { renderLines(); resetPhoto(); show("vPhoto"); }
+function resetPhoto() { blob = null; $("prev").classList.add("hide"); $("send").classList.add("hide"); $("file").value = ""; $("fileLbl").textContent = "📷 Зураг авах"; $("photoErr").textContent = ""; }
+$("newLines").onclick = () => { lines = makeLines(); renderLines(); };
+$("file").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  $("photoErr").textContent = "Зургийг бэлдэж байна…";
+  try {
+    const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+    const s = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    blob = await new Promise(res => c.toBlob(res, "image/jpeg", .85));
+    $("prev").src = URL.createObjectURL(blob); $("prev").classList.remove("hide"); $("send").classList.remove("hide");
+    $("fileLbl").textContent = "📷 Өөр зураг авах";
+    $("photoErr").textContent = "";
+  } catch (err) { $("photoErr").textContent = "Зургийг уншиж чадсангүй. Өөр зураг сонгоорой."; }
+};
+$("send").onclick = async () => {
+  if (!blob) return;
+  $("send").disabled = true; $("photoErr").textContent = "Илгээж байна…";
+  const path = "photos/" + uuid() + ".jpg";
+  try {
+    await upload(path, blob);
+    await rpc("hw_add_photo", { p_secret: st.secret, p_path: path, p_lines: lines.map(l => l[1]), p_device: st.device });
+    st.photos++; save(); confetti(); openFin();
+  } catch (e) { $("photoErr").textContent = errText(e); }
+  $("send").disabled = false;
+};
+$("photoSkip").onclick = () => openFin();
+
+// ===================== HUVAALTSAH KART =====================
+function drawCard() {
+  const c = $("card"), g = c.getContext("2d"), W = c.width, H = c.height;
+  g.fillStyle = "#fbfaf5"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#dfe6f7"; g.lineWidth = 2;
+  for (let x = 0; x <= W; x += 54) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 54) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.fillStyle = "#1f4fb8"; g.fillRect(0, 0, W, 150);
+  g.fillStyle = "#fff"; g.font = "900 46px Nunito, sans-serif"; g.textBaseline = "middle"; g.fillText("✍️  Монгол хэлээ AI-д заая", 60, 76);
+  // hereglegchiin ooriin bichsen usguud
+  const keys = Object.keys(st.keep).slice(0, 6);
+  const show6 = keys.length ? keys : ["ө", "ү", "∫"];
+  const n = show6.length, box = 230, gap = 30, cols = Math.min(3, n), rows = Math.ceil(n / 3);
+  const sx = (W - (cols * box + (cols - 1) * gap)) / 2, sy = 210;
+  show6.forEach((k, i) => {
+    const x = sx + (i % 3) * (box + gap), y = sy + Math.floor(i / 3) * (box + gap);
+    g.save(); g.translate(x + box / 2, y + box / 2); g.rotate((i % 2 ? 3 : -3) * Math.PI / 180); g.translate(-box / 2, -box / 2);
+    g.fillStyle = "#fff"; g.strokeStyle = i % 3 === 1 ? "#e0484a" : "#1f4fb8"; g.lineWidth = 7;
+    g.beginPath(); g.roundRect ? g.roundRect(0, 0, box, box, 26) : g.rect(0, 0, box, box); g.fill(); g.stroke();
+    const s = st.keep[k];
+    if (s) { g.strokeStyle = "#1d3a8a"; g.lineWidth = 12; g.lineCap = g.lineJoin = "round"; for (const k2 of s) { g.beginPath(); k2.forEach((p, j) => j ? g.lineTo(p[0] * box, p[1] * box) : g.moveTo(p[0] * box, p[1] * box)); g.stroke(); } }
+    else { g.fillStyle = "#1f4fb8"; g.font = "700 150px Caveat, cursive"; g.textAlign = "center"; g.fillText(k, box / 2, box / 2 + 10); g.textAlign = "left"; }
+    g.restore();
+  });
+  let y = sy + rows * (box + gap) + 60;
+  g.fillStyle = "#1d2b5c"; g.textAlign = "center";
+  g.font = "900 96px Nunito, sans-serif"; g.fillText(TOTAL + " тэмдэгт · 6 level", W / 2, y); y += 110;
+  g.font = "700 50px Nunito, sans-serif"; g.fillStyle = "#3b4a78";
+  ["Таны гар бичмэл Монгол хэлний", "гар бичмэл таних санд орлоо."].forEach(t => { g.fillText(t, W / 2, y); y += 66; });
+  y += 20;
+  const badge = "🏅 " + (st.photos ? "Дэвтрийн баатар" : LEVELS[Math.max(0, Math.min(5, st.done.length - 1))].badge);
+  g.font = "900 44px Nunito, sans-serif"; const bw = g.measureText(badge).width + 70;
+  g.fillStyle = "#ffc800"; g.beginPath(); g.roundRect ? g.roundRect((W - bw) / 2, y - 40, bw, 80, 40) : g.rect((W - bw) / 2, y - 40, bw, 80); g.fill();
+  g.fillStyle = "#6a4a00"; g.fillText(badge, W / 2, y + 2);
+  g.fillStyle = "#58cc02"; g.fillRect(0, H - 130, W, 130);
+  g.fillStyle = "#fff"; g.font = "900 44px Nunito, sans-serif"; g.fillText("Чи ч бас бичээрэй → " + SITE, W / 2, H - 64);
+  g.textAlign = "left";
+}
+function cardBlob() { return new Promise(r => $("card").toBlob(r, "image/png")); }
+async function openFin() { show("vFin"); try { await document.fonts.ready; } catch (e) {} drawCard(); }
+$("share").onclick = async () => {
+  $("finErr").textContent = "";
+  try {
+    const b = await cardBlob(), file = new File([b], "mongol-gar-bichmel.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: "Монгол хэлээ AI-д заая", text: "Чи ч бас бичээрэй: https://" + SITE });
+    else if (navigator.share) await navigator.share({ title: "Монгол хэлээ AI-д заая", url: "https://" + SITE });
+    else { await navigator.clipboard.writeText("https://" + SITE); $("finErr").textContent = "Линк хуулагдлаа. Зургийг «Зургийг хадгалах»-аар аваарай."; }
+  } catch (e) { if (e && e.name !== "AbortError") $("finErr").textContent = "Хуваалцаж чадсангүй. «Зургийг хадгалах»-ыг ашиглаарай."; }
+};
+$("dl").onclick = async () => { const b = await cardBlob(), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mongol-gar-bichmel.png"; document.body.appendChild(a); a.click(); a.remove(); };
+$("home2").onclick = () => { show("vHome"); loadStats(); };
+
+// ===================== EHLEL =====================
+renderTop(); loadStats();
+}
+</script>
+</body>
+</html>
